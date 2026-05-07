@@ -13,6 +13,7 @@ export default function Home() {
   });
   const [errors, setErrors] = useState({});
   const [apiError, setApiError] = useState("");
+  const [isLoading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -51,6 +52,8 @@ export default function Home() {
       return;
     }
 
+    setLoading((prev) => !prev);
+
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -70,6 +73,8 @@ export default function Home() {
       }
     } catch (error) {
       setApiError("Failed to connect to the server.");
+    } finally {
+      setLoading((prev) => !prev);
     }
   };
 
@@ -155,8 +160,8 @@ export default function Home() {
           )}
         </div>
 
-        <button type="submit" className="btn btn-primary">
-          Submit
+        <button type="submit" className="btn btn-primary" disabled={isLoading}>
+          {isLoading ? "Submitting..." : "Submit"}
         </button>
       </form>
     </div>
